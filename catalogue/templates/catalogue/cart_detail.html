@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <div class="max-w-2xl mx-auto mt-10 p-8 bg-white rounded-lg shadow">
+    <h3 class="text-2xl font-bold mb-6 border-b pb-2">Your Cart</h3>
+    {% if products %}
+      <ul>
+      {% for item in products %}
+        <li class="mb-6 p-4 bg-gray-100 rounded shadow flex justify-between items-center">
+          <div>
+            <span class="font-bold text-lg">{{ item.product.name }}</span><br />
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="w-20 h-20 object-cover rounded mb-2" />
+            {% endif %}
+            <span>Description: {{ item.product.description }}</span><br />
+            <span>Price: ${{ item.product.price }}</span><br />
+            <span>Quantity: {{ item.quantity }}</span><br />
+            <span>Subtotal: ${{ item.subtotal }}</span>
+          </div>
+          <form action="{% url 'remove_from_cart' item.product.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="bg-red-500 hover:bg-red-700 text-white px-4 py-2 rounded">
+              Remove
+            </button>
+          </form>
+        </li>
+      {% endfor %}
+      </ul>
+      <div class="text-right font-bold text-xl mt-8">Total: ${{ total }}</div>
+    {% else %}
+      <p class="text-lg">Your cart is empty.</p>
+    {% endif %}
+    <a href="{% url 'product_list' %}" class="mt-6 inline-block text-blue-700 underline">Continue Shopping</a>
+  </div>
+</body>
+</html>
